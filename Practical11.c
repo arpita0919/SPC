@@ -7,7 +7,14 @@ int main()
     long sum = 0;
 
     printf("Enter the value of n: ");
-    scanf("%d", &n);
+    if (scanf("%d", &n) != 1) {     /* letters etc. would leave n uninitialised */
+        printf("Please enter a whole number.\n");
+        return 1;
+    }
+    if (n < 0) {                    /* natural numbers start at 1 */
+        printf("n must be 0 or more.\n");
+        return 1;
+    }
 
     while (i <= n) {
         sum += i;
