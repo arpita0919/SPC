@@ -7,7 +7,14 @@ int main()
     long sum = 0, power;
 
     printf("Enter a number: ");
-    scanf("%d", &num);
+    if (scanf("%d", &num) != 1) {
+        printf("Please enter a whole number.\n");
+        return 1;
+    }
+    if (num < 0) {   /* a negative number's digits are negative, so -153 used to pass */
+        printf("%d is not an Armstrong number (Armstrong numbers are non-negative).\n", num);
+        return 0;
+    }
 
     for (temp = num; temp != 0; temp /= 10)      /* count digits */
         digits++;
